@@ -10,7 +10,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         :root {
@@ -28,7 +28,8 @@
             background: linear-gradient(135deg, var(--dark), #16213e);
             color: var(--light);
             min-height: 100vh;
-            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
         }
 
         .container {
@@ -39,7 +40,7 @@
 
         /* Header Styles */
         header {
-            background: rgba(26, 26, 46, 0.8);
+            background: rgba(26, 26, 46, 0.95);
             backdrop-filter: blur(10px);
             padding: 15px 0;
             position: sticky;
@@ -106,129 +107,21 @@
             width: 100%;
         }
 
-        /* UNIQUE HAMBURGER MENU STYLES */
-        .hamburger-menu {
+        /* Mobile Menu */
+        .mobile-menu {
             display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            width: 40px;
-            height: 40px;
+            font-size: 1.5rem;
             cursor: pointer;
-            position: relative;
-            z-index: 1001;
-        }
-
-        .hamburger-line {
-            width: 30px;
-            height: 3px;
-            background: var(--light);
-            margin: 3px 0;
-            border-radius: 2px;
-            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            transform-origin: center;
-        }
-
-        /* Animasi saat menu aktif */
-        .hamburger-menu.active .hamburger-line:nth-child(1) {
-            transform: translateY(9px) rotate(45deg);
-            background: var(--accent);
-        }
-
-        .hamburger-menu.active .hamburger-line:nth-child(2) {
-            opacity: 0;
-            transform: scale(0);
-        }
-
-        .hamburger-menu.active .hamburger-line:nth-child(3) {
-            transform: translateY(-9px) rotate(-45deg);
-            background: var(--accent);
-        }
-
-        /* Mobile Menu dengan efek morphing */
-        .mobile-nav {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
-            z-index: 999;
-            clip-path: circle(0% at 90% 5%);
-        }
-
-        .mobile-nav.active {
-            right: 0;
-            clip-path: circle(150% at 90% 5%);
-        }
-
-        .mobile-nav::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 C50,100 50,0 100,100 L100,0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
-            background-size: cover;
-            opacity: 0.3;
-        }
-
-        .mobile-nav a {
             color: var(--light);
-            text-decoration: none;
-            font-size: 1.8rem;
-            margin: 15px 0;
-            padding: 10px 30px;
-            position: relative;
-            transition: all 0.4s ease;
-            transform: translateX(100px);
-            opacity: 0;
-            font-weight: 600;
-            text-align: center;
-            border-radius: 50px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            width: 80%;
-            max-width: 300px;
         }
 
-        .mobile-nav.active a {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .mobile-nav a:nth-child(1) { transition-delay: 0.1s; }
-        .mobile-nav a:nth-child(2) { transition-delay: 0.2s; }
-        .mobile-nav a:nth-child(3) { transition-delay: 0.3s; }
-        .mobile-nav a:nth-child(4) { transition-delay: 0.4s; }
-        .mobile-nav a:nth-child(5) { transition-delay: 0.5s; }
-
-        .mobile-nav a:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-            color: var(--accent);
-        }
-
-        .mobile-nav a::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-        }
-
-        .mobile-nav a:hover::before {
-            transform: translateX(100%);
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
         }
 
         /* Hero Section */
@@ -269,6 +162,16 @@
             animation: fadeInUp 1s ease 0.2s both;
         }
 
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+        }
+
         /* Download Form */
         .download-form {
             background: rgba(255, 255, 255, 0.05);
@@ -287,6 +190,12 @@
             margin-bottom: 20px;
         }
 
+        @media (max-width: 768px) {
+            .form-group {
+                flex-direction: column;
+            }
+        }
+
         .url-input {
             flex: 1;
             padding: 15px 20px;
@@ -297,11 +206,16 @@
             font-size: 1rem;
             outline: none;
             transition: all 0.3s ease;
+            font-size: 16px; /* Prevent zoom on iOS */
         }
 
         .url-input:focus {
             background: rgba(255, 255, 255, 0.15);
             box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .url-input::placeholder {
+            color: #aaa;
         }
 
         .download-btn {
@@ -316,6 +230,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            min-height: 50px;
         }
 
         .download-btn:hover {
@@ -327,6 +242,21 @@
             transform: translateY(-1px);
         }
 
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Loading */
         .loading {
             display: none;
             text-align: center;
@@ -340,9 +270,10 @@
             border-left: 4px solid var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            margin: 0 auto;
+            margin: 0 auto 10px;
         }
 
+        /* Error Message */
         .error-message {
             display: none;
             background: rgba(220, 53, 69, 0.2);
@@ -373,6 +304,7 @@
             background: rgba(255, 255, 255, 0.05);
             transition: all 0.3s ease;
             width: 120px;
+            min-height: 120px;
         }
 
         .platform:hover {
@@ -390,6 +322,16 @@
         .tiktok { color: #000000; }
         .instagram { color: #E4405F; }
         .facebook { color: #1877F2; }
+
+        @media (max-width: 480px) {
+            .platform {
+                width: 100px;
+                min-height: 100px;
+            }
+            .platform-icon {
+                font-size: 2rem;
+            }
+        }
 
         /* Results Section */
         .results {
@@ -419,12 +361,24 @@
             margin-bottom: 20px;
         }
 
+        @media (max-width: 768px) {
+            .result-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
         .thumbnail {
             width: 120px;
             height: 90px;
             border-radius: 10px;
             object-fit: cover;
             background: linear-gradient(45deg, var(--primary), var(--secondary));
+            flex-shrink: 0;
+        }
+
+        .video-info {
+            flex: 1;
         }
 
         .video-info h3 {
@@ -443,6 +397,12 @@
             gap: 15px;
         }
 
+        @media (max-width: 480px) {
+            .download-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .option-card {
             background: rgba(255, 255, 255, 0.05);
             border-radius: 10px;
@@ -450,12 +410,15 @@
             transition: all 0.3s ease;
             cursor: pointer;
             border: 2px solid transparent;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .option-card:hover {
             background: rgba(255, 255, 255, 0.1);
             transform: translateY(-3px);
-            border-color: var(--accent);
         }
 
         .option-card.active {
@@ -492,11 +455,11 @@
 
         .download-action {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
         }
 
         .final-download-btn {
-            padding: 12px 30px;
+            padding: 15px 40px;
             border: none;
             border-radius: 50px;
             background: linear-gradient(to right, var(--success), #20c997);
@@ -506,8 +469,9 @@
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             font-size: 1.1rem;
+            min-height: 50px;
         }
 
         .final-download-btn:hover {
@@ -625,6 +589,12 @@
             font-size: 0.9rem;
         }
 
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
         /* Animations */
         @keyframes fadeInUp {
             from {
@@ -674,58 +644,6 @@
             25% { transform: translateX(-5px); }
             75% { transform: translateX(5px); }
         }
-
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hamburger-menu {
-                display: flex;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .form-group {
-                flex-direction: column;
-            }
-
-            .download-btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .result-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-content {
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .platform {
-                width: 100px;
-            }
-            
-            .download-options {
-                grid-template-columns: 1fr;
-            }
-            
-            .mobile-nav a {
-                font-size: 1.5rem;
-                width: 90%;
-            }
-        }
     </style>
 </head>
 <body>
@@ -744,23 +662,12 @@
                     <a href="#">FAQ</a>
                     <a href="#">Kontak</a>
                 </div>
-                <div class="hamburger-menu" id="hamburgerMenu">
-                    <div class="hamburger-line"></div>
-                    <div class="hamburger-line"></div>
-                    <div class="hamburger-line"></div>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
                 </div>
             </nav>
         </div>
     </header>
-
-    <!-- Mobile Navigation dengan efek unik -->
-    <div class="mobile-nav" id="mobileNav">
-        <a href="#">Beranda</a>
-        <a href="#">Cara Kerja</a>
-        <a href="#">Platform</a>
-        <a href="#">FAQ</a>
-        <a href="#">Kontak</a>
-    </div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -771,23 +678,28 @@
             <!-- Download Form -->
             <div class="download-form">
                 <div class="form-group">
-                    <input type="text" class="url-input" id="videoUrl" placeholder="Tempel link video di sini (YouTube, TikTok, Instagram, Facebook)" value="https://youtu.be/GJdTxxFfCoU?si=lkMdomcrPAlnOytJ">
+                    <input type="text" class="url-input" id="videoUrl" 
+                           placeholder="Tempel link video di sini (YouTube, TikTok, Instagram, Facebook)" 
+                           value="https://youtu.be/GJdTxxFfCoU?si=lkMdomcrPAlnOytJ">
                     <button class="download-btn" id="downloadBtn">
                         <i class="fas fa-download"></i>
                         Download
                     </button>
                 </div>
                 
+                <!-- Loading -->
                 <div class="loading" id="loading">
                     <div class="spinner"></div>
                     <p>Memproses video...</p>
                 </div>
 
+                <!-- Error Message -->
                 <div class="error-message" id="errorMessage">
                     <i class="fas fa-exclamation-triangle"></i>
                     <span id="errorText">Terjadi kesalahan. Silakan coba lagi.</span>
                 </div>
                 
+                <!-- Platforms -->
                 <div class="platforms">
                     <div class="platform">
                         <i class="fab fa-youtube platform-icon youtube"></i>
@@ -895,108 +807,122 @@
     </footer>
 
     <script>
-        // Mobile menu functionality dengan animasi unik
-        document.addEventListener('DOMContentLoaded', function() {
-            const hamburgerMenu = document.getElementById('hamburgerMenu');
-            const mobileNav = document.getElementById('mobileNav');
-            
-            // Toggle mobile menu
-            hamburgerMenu.addEventListener('click', function() {
-                this.classList.toggle('active');
-                mobileNav.classList.toggle('active');
+        class VideoDownloader {
+            constructor() {
+                this.videoUrl = document.getElementById('videoUrl');
+                this.downloadBtn = document.getElementById('downloadBtn');
+                this.loading = document.getElementById('loading');
+                this.errorMessage = document.getElementById('errorMessage');
+                this.errorText = document.getElementById('errorText');
+                this.results = document.getElementById('results');
+                this.videoTitle = document.getElementById('videoTitle');
+                this.videoDetails = document.getElementById('videoDetails');
+                this.videoThumbnail = document.getElementById('videoThumbnail');
+                this.downloadOptions = document.getElementById('downloadOptions');
+                this.finalDownloadBtn = document.getElementById('finalDownloadBtn');
                 
-                // Toggle body scroll
-                if (mobileNav.classList.contains('active')) {
-                    document.body.style.overflow = 'hidden';
-                } else {
-                    document.body.style.overflow = 'auto';
-                }
-            });
-            
-            // Close menu when clicking on a link
-            const mobileLinks = mobileNav.querySelectorAll('a');
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    hamburgerMenu.classList.remove('active');
-                    mobileNav.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                });
-            });
-            
-            // Download functionality
-            const downloadBtn = document.getElementById('downloadBtn');
-            const videoUrlInput = document.getElementById('videoUrl');
-            const loading = document.getElementById('loading');
-            const errorMessage = document.getElementById('errorMessage');
-            const errorText = document.getElementById('errorText');
-            const resultsSection = document.getElementById('results');
-            const videoTitle = document.getElementById('videoTitle');
-            const videoDetails = document.getElementById('videoDetails');
-            const videoThumbnail = document.getElementById('videoThumbnail');
-            const downloadOptions = document.getElementById('downloadOptions');
-            const finalDownloadBtn = document.getElementById('finalDownloadBtn');
-            
-            let currentVideoId = '';
-            let selectedOption = null;
-            
-            downloadBtn.addEventListener('click', function() {
-                const videoUrl = videoUrlInput.value.trim();
+                this.selectedOption = null;
+                this.currentVideoId = null;
                 
-                if (!videoUrl) {
-                    showError('Silakan masukkan URL video!');
-                    return;
-                }
-                
-                // Reset previous state
-                hideError();
-                selectedOption = null;
-                finalDownloadBtn.disabled = true;
-                
-                // Show loading
-                loading.style.display = 'block';
-                
-                // Process the video
-                processVideo(videoUrl);
-            });
-            
-            function processVideo(url) {
-                // Extract video ID from YouTube URL
-                let videoId = '';
-                if (url.includes('youtube.com/watch?v=')) {
-                    videoId = url.split('v=')[1].split('&')[0];
-                } else if (url.includes('youtu.be/')) {
-                    videoId = url.split('youtu.be/')[1].split('?')[0];
-                } else {
-                    hideLoading();
-                    showError('URL YouTube tidak valid!');
-                    return;
-                }
-                
-                currentVideoId = videoId;
-                
-                // Simulate API call (in real implementation, you would call your backend)
-                setTimeout(() => {
-                    hideLoading();
-                    
-                    // Update video info
-                    videoTitle.textContent = 'Video YouTube - ' + videoId;
-                    videoDetails.textContent = 'Durasi: 10:25 • 15.2 MB';
-                    
-                    // Set thumbnail (using YouTube thumbnail API)
-                    videoThumbnail.style.backgroundImage = `url(https://img.youtube.com/vi/${videoId}/hqdefault.jpg)`;
-                    videoThumbnail.style.backgroundSize = 'cover';
-                    
-                    // Generate download options
-                    generateDownloadOptions(videoId);
-                    
-                    // Show results
-                    resultsSection.classList.add('active');
-                    resultsSection.scrollIntoView({ behavior: 'smooth' });
-                    
-                }, 2000);           
+                this.init();
             }
             
-            function generateDownloadOptions(videoId) {
+            init() {
+                this.downloadBtn.addEventListener('click', () => this.processVideo());
+                this.finalDownloadBtn.addEventListener('click', () => this.startDownload());
+                
+                // Simple mobile menu toggle
+                document.querySelector('.mobile-menu').addEventListener('click', () => {
+                    const navLinks = document.querySelector('.nav-links');
+                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+            
+            async processVideo() {
+                const url = this.videoUrl.value.trim();
+                
+                if (!url) {
+                    this.showError('Silakan masukkan URL video!');
+                    return;
+                }
+                
+                if (!this.isValidUrl(url)) {
+                    this.showError('URL tidak valid! Pastikan URL dari YouTube, TikTok, Instagram, atau Facebook.');
+                    return;
+                }
+                
+                this.showLoading();
+                this.hideError();
+                this.hideResults();
+                
+                try {
+                    // Simulate API processing
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    const videoId = this.extractVideoId(url);
+                    this.currentVideoId = videoId;
+                    
+                    // Update video info
+                    this.videoTitle.textContent = this.getVideoTitle(url);
+                    this.videoDetails.textContent = 'Durasi: 10:25 • 15.2 MB';
+                    
+                    // Set thumbnail for YouTube
+                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                        this.videoThumbnail.style.backgroundImage = `url(https://img.youtube.com/vi/${videoId}/hqdefault.jpg)`;
+                        this.videoThumbnail.style.backgroundSize = 'cover';
+                    }
+                    
+                    this.generateDownloadOptions();
+                    this.showResults();
+                    this.hideLoading();
+                    
+                } catch (error) {
+                    this.showError('Gagal memproses video: ' + error.message);
+                    this.hideLoading();
+                }
+            }
+            
+            isValidUrl(url) {
+                const patterns = [
+                    /youtube\.com\/watch\?v=/,
+                    /youtu\.be\//,
+                    /tiktok\.com\/@.*\/video\//,
+                    /vm\.tiktok\.com\//,
+                    /instagram\.com\/p\//,
+                    /instagram\.com\/reel\//,
+                    /facebook\.com\/.*\/videos\//,
+                    /fb\.watch\//
+                ];
+                
+                return patterns.some(pattern => pattern.test(url));
+            }
+            
+            extractVideoId(url) {
+                if (url.includes('youtube.com/watch?v=')) {
+                    return url.split('v=')[1].split('&')[0];
+                } else if (url.includes('youtu.be/')) {
+                    return url.split('youtu.be/')[1].split('?')[0];
+                } else if (url.includes('tiktok.com') || url.includes('instagram.com') || url.includes('facebook.com')) {
+                    // For other platforms, we'd need more complex extraction
+                    return 'demo';
+                }
+                return null;
+            }
+            
+            getVideoTitle(url) {
+                if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                    return 'Video YouTube';
+                } else if (url.includes('tiktok.com')) {
+                    return 'Video TikTok';
+                } else if (url.includes('instagram.com')) {
+                    return 'Video Instagram';
+                } else if (url.includes('facebook.com')) {
+                    return 'Video Facebook';
+                }
+                return 'Video';
+            }
+            
+            generateDownloadOptions() {
                 const options = [
                     { type: 'Video', quality: '1080p', format: 'MP4', size: '45.2 MB' },
                     { type: 'Video', quality: '720p', format: 'MP4', size: '28.7 MB' },
@@ -1010,94 +936,124 @@
                     { type: 'Audio', quality: '128kbps', format: 'MP3', size: '3.4 MB' }
                 ];
                 
-                downloadOptions.innerHTML = '';
+                this.downloadOptions.innerHTML = '';
                 
                 options.forEach(option => {
-                    const optionCard = document.createElement('div');
-                    optionCard.className = 'option-card';
-                    optionCard.innerHTML = `
-                        <div class="option-header">
-                            <span class="option-type">${option.type}</span>
-                            <span class="option-quality">${option.quality}</span>
-                        </div>
-                        <div class="option-details">
-                            <span>${option.format}</span>
-                            <span>${option.size}</span>
-                        </div>
-                    `;
-                    
-                    optionCard.addEventListener('click', function() {
-                        // Remove active class from all cards
-                        document.querySelectorAll('.option-card').forEach(card => {
-                            card.classList.remove('active');
-                        });
-                        
-                        // Add active effect to clicked card
-                        this.classList.add('active');
-                        
-                        // Enable download button
-                        selectedOption = option;
-                        finalDownloadBtn.disabled = false;
-                        finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
-                    });
-                    
-                    downloadOptions.appendChild(optionCard);
+                    const optionElement = this.createOptionElement(option);
+                    this.downloadOptions.appendChild(optionElement);
                 });
             }
             
-            finalDownloadBtn.addEventListener('click', function() {
-                if (!selectedOption || !currentVideoId) {
-                    showError('Silakan pilih format download terlebih dahulu!');
+            createOptionElement(option) {
+                const div = document.createElement('div');
+                div.className = 'option-card';
+                div.innerHTML = `
+                    <div class="option-header">
+                        <span class="option-type">${option.type}</span>
+                        <span class="option-quality">${option.quality}</span>
+                    </div>
+                    <div class="option-details">
+                        <span>${option.format}</span>
+                        <span>${option.size}</span>
+                    </div>
+                `;
+                
+                div.addEventListener('click', () => this.selectOption(option, div));
+                return div;
+            }
+            
+            selectOption(option, element) {
+                // Remove active class from all options
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                
+                // Add active class to selected option
+                element.classList.add('active');
+                
+                // Enable download button
+                this.selectedOption = option;
+                this.finalDownloadBtn.disabled = false;
+                this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
+            }
+            
+            async startDownload() {
+                if (!this.selectedOption || !this.currentVideoId) {
+                    this.showError('Silakan pilih format download');
                     return;
                 }
                 
-                // Start actual download
-                startDownload(currentVideoId, selectedOption);
-            });
+                this.finalDownloadBtn.disabled = true;
+                this.finalDownloadBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+                
+                try {
+                    await this.downloadVideo(this.currentVideoId, this.selectedOption);
+                } catch (error) {
+                    this.showError('Download gagal: ' + error.message);
+                    this.finalDownloadBtn.disabled = false;
+                    this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${this.selectedOption.type} ${this.selectedOption.quality}`;
+                }
+            }
             
-            function startDownload(videoId, option) {
-                // Show loading on final download button
-                finalDownloadBtn.disabled = true;
-                finalDownloadBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+            async downloadVideo(videoId, option) {
+                // Using public download services as fallback
+                const services = [
+                    `https://yt5s.com/en32?q=https://youtube.com/watch?v=${videoId}`,
+                    `https://y2mate.com/youtube/${videoId}`,
+                    `https://ssyoutube.com/watch?v=${videoId}`
+                ];
                 
-                // Using a public YouTube download API
-                const apiUrl = `https://youtube-downloader8.p.rapidapi.com/url?url=https://www.youtube.com/watch?v=${videoId}&quality=${option.quality}`;
+                // Open the first service in new tab
+                const downloadWindow = window.open(services[0], '_blank');
                 
-                // Note: In production, you would need to use your own backend or a proper API
-                // This is just a simulation of how it would work
-                
+                // Show success message after a delay
                 setTimeout(() => {
-                    // Create a temporary download link
-                    const downloadLink = document.createElement('a');
-                    downloadLink.href = `https://www.youtube.com/watch?v=${videoId}`;
-                    downloadLink.download = `VidFlow_${videoId}_${option.quality}.${option.format.toLowerCase()}`;
-                    downloadLink.target = '_blank';
-                    
-                    // Simulate click to start download
-                    downloadLink.click();
+                    if (downloadWindow && !downloadWindow.closed) {
+                        alert(`Download ${option.type} ${option.quality} berhasil dimulai! Silakan ikuti instruksi di tab baru.`);
+                    } else {
+                        alert(`Membuka layanan download... Silakan ikuti instruksi di tab baru.`);
+                    }
                     
                     // Reset button
-                    finalDownloadBtn.disabled = false;
-                    finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
-                    
-                    // Show success message
-                    alert(`Download ${option.type} ${option.quality} berhasil dimulai!`);
-                    
-                }, 1500);
+                    this.finalDownloadBtn.disabled = false;
+                    this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
+                }, 2000);
             }
             
-            function showError(message) {
-                errorText.textContent = message;
-                errorMessage.style.display = 'block';
+            showLoading() {
+                this.loading.style.display = 'block';
+                this.downloadBtn.disabled = true;
+                this.downloadBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Processing...`;
             }
             
-            function hideError() {
-                errorMessage.style.display = 'none';
+            hideLoading() {
+                this.loading.style.display = 'none';
+                this.downloadBtn.disabled = false;
+                this.downloadBtn.innerHTML = `<i class="fas fa-download"></i> Download`;
             }
             
-            function hideLoading() {
-                loading.style.display = 'none';
+            showError(message) {
+                this.errorText.textContent = message;
+                this.errorMessage.style.display = 'block';
             }
+            
+            hideError() {
+                this.errorMessage.style.display = 'none';
+            }
+            
+            showResults() {
+                this.results.classList.add('active');
+                this.results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            
+            hideResults() {
+                this.results.classList.remove('active');
+            }
+        }
+        
+        // Initialize the downloader when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new VideoDownloader();
         });
     </script>
 </body>
