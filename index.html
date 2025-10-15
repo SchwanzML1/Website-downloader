@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VidFlow - Download Video & Audio Gratis</title>
+    <title>VidFlow - Download Video, Audio & Foto Gratis</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -22,6 +22,10 @@
             --success: #28a745;
             --warning: #ffc107;
             --danger: #dc3545;
+            --instagram: #E4405F;
+            --facebook: #1877F2;
+            --youtube: #FF0000;
+            --tiktok: #000000;
         }
 
         body {
@@ -118,6 +122,17 @@
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            .nav-links.active {
+                display: flex;
             }
             .mobile-menu {
                 display: block;
@@ -206,7 +221,7 @@
             font-size: 1rem;
             outline: none;
             transition: all 0.3s ease;
-            font-size: 16px; /* Prevent zoom on iOS */
+            font-size: 16px;
         }
 
         .url-input:focus {
@@ -285,7 +300,47 @@
             animation: shake 0.5s ease;
         }
 
-        /* Platforms */
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid var(--success);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Platform Detection */
+        .platform-detection {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: none;
+        }
+
+        .platform-detection.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .detected-platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .platform-youtube { background: rgba(255, 0, 0, 0.2); color: #FF0000; }
+        .platform-tiktok { background: rgba(0, 0, 0, 0.2); color: #000000; }
+        .platform-instagram { background: rgba(228, 64, 95, 0.2); color: #E4405F; }
+        .platform-facebook { background: rgba(24, 119, 242, 0.2); color: #1877F2; }
+
+        /* Platforms Grid */
         .platforms {
             display: flex;
             justify-content: center;
@@ -317,11 +372,6 @@
             font-size: 2.5rem;
             margin-bottom: 5px;
         }
-
-        .youtube { color: #FF0000; }
-        .tiktok { color: #000000; }
-        .instagram { color: #E4405F; }
-        .facebook { color: #1877F2; }
 
         @media (max-width: 480px) {
             .platform {
@@ -672,25 +722,33 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Download Video & Audio dengan Mudah</h1>
-            <p>VidFlow memungkinkan Anda mengunduh video dan audio dari berbagai platform media sosial dengan kualitas terbaik dan cepat.</p>
+            <h1>Download Video, Audio & Foto Gratis</h1>
+            <p>Download konten dari YouTube, TikTok, Instagram, dan Facebook dengan kualitas terbaik</p>
             
             <!-- Download Form -->
             <div class="download-form">
                 <div class="form-group">
                     <input type="text" class="url-input" id="videoUrl" 
-                           placeholder="Tempel link video di sini (YouTube, TikTok, Instagram, Facebook)" 
-                           value="https://youtu.be/GJdTxxFfCoU?si=lkMdomcrPAlnOytJ">
+                           placeholder="Tempel link YouTube, TikTok, Instagram, atau Facebook..." 
+                           value="">
                     <button class="download-btn" id="downloadBtn">
                         <i class="fas fa-download"></i>
                         Download
                     </button>
                 </div>
                 
+                <!-- Platform Detection -->
+                <div class="platform-detection" id="platformDetection">
+                    <span class="detected-platform" id="detectedPlatform">
+                        <i class="fab" id="platformIcon"></i>
+                        <span id="platformName">Platform</span>
+                    </span>
+                </div>
+                
                 <!-- Loading -->
                 <div class="loading" id="loading">
                     <div class="spinner"></div>
-                    <p>Memproses video...</p>
+                    <p>Memproses konten...</p>
                 </div>
 
                 <!-- Error Message -->
@@ -698,23 +756,29 @@
                     <i class="fas fa-exclamation-triangle"></i>
                     <span id="errorText">Terjadi kesalahan. Silakan coba lagi.</span>
                 </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="successText">Berhasil memproses!</span>
+                </div>
                 
                 <!-- Platforms -->
                 <div class="platforms">
                     <div class="platform">
-                        <i class="fab fa-youtube platform-icon youtube"></i>
+                        <i class="fab fa-youtube platform-icon" style="color: var(--youtube);"></i>
                         <span>YouTube</span>
                     </div>
                     <div class="platform">
-                        <i class="fab fa-tiktok platform-icon tiktok"></i>
+                        <i class="fab fa-tiktok platform-icon" style="color: var(--tiktok);"></i>
                         <span>TikTok</span>
                     </div>
                     <div class="platform">
-                        <i class="fab fa-instagram platform-icon instagram"></i>
+                        <i class="fab fa-instagram platform-icon" style="color: var(--instagram);"></i>
                         <span>Instagram</span>
                     </div>
                     <div class="platform">
-                        <i class="fab fa-facebook platform-icon facebook"></i>
+                        <i class="fab fa-facebook platform-icon" style="color: var(--facebook);"></i>
                         <span>Facebook</span>
                     </div>
                 </div>
@@ -727,10 +791,10 @@
         <div class="container">
             <div class="result-card">
                 <div class="result-header">
-                    <div class="thumbnail" id="videoThumbnail"></div>
+                    <div class="thumbnail" id="contentThumbnail"></div>
                     <div class="video-info">
-                        <h3 id="videoTitle">Video YouTube</h3>
-                        <p id="videoDetails">Durasi: - • -</p>
+                        <h3 id="contentTitle">Konten Media</h3>
+                        <p id="contentDetails">Sedang memproses...</p>
                     </div>
                 </div>
                 
@@ -757,12 +821,12 @@
                 <div class="feature-card">
                     <i class="fas fa-bolt feature-icon"></i>
                     <h3>Download Cepat</h3>
-                    <p>Proses download yang cepat dan stabil dengan server berkualitas tinggi untuk pengalaman terbaik.</p>
+                    <p>Proses download yang cepat dan stabil dengan kualitas terbaik untuk semua platform.</p>
                 </div>
                 <div class="feature-card">
                     <i class="fas fa-highlighter feature-icon"></i>
-                    <h3>Kualitas Terjamin</h3>
-                    <p>Dapatkan video dengan kualitas terbaik hingga 1080p dan audio dengan bitrate tinggi.</p>
+                    <h3>Multi-Platform</h3>
+                    <p>Support YouTube, TikTok, Instagram, dan Facebook untuk video, audio, dan foto.</p>
                 </div>
                 <div class="feature-card">
                     <i class="fas fa-shield-alt feature-icon"></i>
@@ -779,7 +843,7 @@
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>VidFlow</h3>
-                    <p>Platform download video dan audio terbaik dari berbagai media sosial dengan kualitas tinggi dan gratis.</p>
+                    <p>Platform download video, audio, dan foto terbaik dari berbagai media sosial dengan kualitas tinggi dan gratis.</p>
                 </div>
                 <div class="footer-column">
                     <h3>Platform</h3>
@@ -807,141 +871,219 @@
     </footer>
 
     <script>
-        class VideoDownloader {
+        class MultiPlatformDownloader {
             constructor() {
                 this.videoUrl = document.getElementById('videoUrl');
                 this.downloadBtn = document.getElementById('downloadBtn');
                 this.loading = document.getElementById('loading');
                 this.errorMessage = document.getElementById('errorMessage');
                 this.errorText = document.getElementById('errorText');
+                this.successMessage = document.getElementById('successMessage');
+                this.successText = document.getElementById('successText');
+                this.platformDetection = document.getElementById('platformDetection');
+                this.detectedPlatform = document.getElementById('detectedPlatform');
+                this.platformIcon = document.getElementById('platformIcon');
+                this.platformName = document.getElementById('platformName');
                 this.results = document.getElementById('results');
-                this.videoTitle = document.getElementById('videoTitle');
-                this.videoDetails = document.getElementById('videoDetails');
-                this.videoThumbnail = document.getElementById('videoThumbnail');
+                this.contentTitle = document.getElementById('contentTitle');
+                this.contentDetails = document.getElementById('contentDetails');
+                this.contentThumbnail = document.getElementById('contentThumbnail');
                 this.downloadOptions = document.getElementById('downloadOptions');
                 this.finalDownloadBtn = document.getElementById('finalDownloadBtn');
                 
                 this.selectedOption = null;
-                this.currentVideoId = null;
+                this.currentUrl = null;
+                this.currentPlatform = null;
                 
                 this.init();
             }
             
             init() {
-                this.downloadBtn.addEventListener('click', () => this.processVideo());
+                this.downloadBtn.addEventListener('click', () => this.processContent());
                 this.finalDownloadBtn.addEventListener('click', () => this.startDownload());
+                this.videoUrl.addEventListener('input', () => this.detectPlatform());
                 
-                // Simple mobile menu toggle
+                // Mobile menu toggle
                 document.querySelector('.mobile-menu').addEventListener('click', () => {
-                    const navLinks = document.querySelector('.nav-links');
-                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                    document.querySelector('.nav-links').classList.toggle('active');
                 });
             }
             
-            async processVideo() {
+            detectPlatform() {
                 const url = this.videoUrl.value.trim();
-                
                 if (!url) {
-                    this.showError('Silakan masukkan URL video!');
+                    this.hidePlatformDetection();
                     return;
                 }
                 
-                if (!this.isValidUrl(url)) {
-                    this.showError('URL tidak valid! Pastikan URL dari YouTube, TikTok, Instagram, atau Facebook.');
+                const platform = this.identifyPlatform(url);
+                if (platform) {
+                    this.showPlatformDetection(platform);
+                } else {
+                    this.hidePlatformDetection();
+                }
+            }
+            
+            identifyPlatform(url) {
+                if (url.includes('youtube.com/watch?v=') || url.includes('youtu.be/')) {
+                    return { name: 'YouTube', icon: 'fa-youtube', class: 'platform-youtube' };
+                } else if (url.includes('tiktok.com') || url.includes('vm.tiktok.com')) {
+                    return { name: 'TikTok', icon: 'fa-tiktok', class: 'platform-tiktok' };
+                } else if (url.includes('instagram.com/p/') || url.includes('instagram.com/reel/') || url.includes('instagram.com/stories/')) {
+                    return { name: 'Instagram', icon: 'fa-instagram', class: 'platform-instagram' };
+                } else if (url.includes('facebook.com') || url.includes('fb.watch')) {
+                    return { name: 'Facebook', icon: 'fa-facebook', class: 'platform-facebook' };
+                }
+                return null;
+            }
+            
+            showPlatformDetection(platform) {
+                this.platformIcon.className = `fab ${platform.icon}`;
+                this.platformName.textContent = platform.name;
+                this.detectedPlatform.className = `detected-platform ${platform.class}`;
+                this.platformDetection.classList.add('active');
+            }
+            
+            hidePlatformDetection() {
+                this.platformDetection.classList.remove('active');
+            }
+            
+            async processContent() {
+                const url = this.videoUrl.value.trim();
+                
+                if (!url) {
+                    this.showError('Silakan masukkan URL!');
+                    return;
+                }
+                
+                const platform = this.identifyPlatform(url);
+                if (!platform) {
+                    this.showError('URL tidak dikenali! Pastikan URL dari YouTube, TikTok, Instagram, atau Facebook.');
                     return;
                 }
                 
                 this.showLoading();
                 this.hideError();
+                this.hideSuccess();
                 this.hideResults();
                 
                 try {
                     // Simulate API processing
-                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    await new Promise(resolve => setTimeout(resolve, 1500));
                     
-                    const videoId = this.extractVideoId(url);
-                    this.currentVideoId = videoId;
+                    this.currentUrl = url;
+                    this.currentPlatform = platform.name.toLowerCase();
                     
-                    // Update video info
-                    this.videoTitle.textContent = this.getVideoTitle(url);
-                    this.videoDetails.textContent = 'Durasi: 10:25 • 15.2 MB';
-                    
-                    // Set thumbnail for YouTube
-                    if (url.includes('youtube.com') || url.includes('youtu.be')) {
-                        this.videoThumbnail.style.backgroundImage = `url(https://img.youtube.com/vi/${videoId}/hqdefault.jpg)`;
-                        this.videoThumbnail.style.backgroundSize = 'cover';
-                    }
-                    
-                    this.generateDownloadOptions();
+                    // Update content info based on platform
+                    this.updateContentInfo(url, platform);
+                    this.generateDownloadOptions(url, platform);
                     this.showResults();
+                    this.showSuccess('Berhasil memproses! Pilih format download di bawah.');
                     this.hideLoading();
                     
                 } catch (error) {
-                    this.showError('Gagal memproses video: ' + error.message);
+                    this.showError('Gagal memproses konten: ' + error.message);
                     this.hideLoading();
                 }
             }
             
-            isValidUrl(url) {
-                const patterns = [
-                    /youtube\.com\/watch\?v=/,
-                    /youtu\.be\//,
-                    /tiktok\.com\/@.*\/video\//,
-                    /vm\.tiktok\.com\//,
-                    /instagram\.com\/p\//,
-                    /instagram\.com\/reel\//,
-                    /facebook\.com\/.*\/videos\//,
-                    /fb\.watch\//
-                ];
+            updateContentInfo(url, platform) {
+                let title = '';
+                let details = '';
+                let thumbnailBg = '';
                 
-                return patterns.some(pattern => pattern.test(url));
-            }
-            
-            extractVideoId(url) {
-                if (url.includes('youtube.com/watch?v=')) {
-                    return url.split('v=')[1].split('&')[0];
-                } else if (url.includes('youtu.be/')) {
-                    return url.split('youtu.be/')[1].split('?')[0];
-                } else if (url.includes('tiktok.com') || url.includes('instagram.com') || url.includes('facebook.com')) {
-                    // For other platforms, we'd need more complex extraction
-                    return 'demo';
+                switch(platform.name) {
+                    case 'YouTube':
+                        title = 'Video YouTube';
+                        details = 'Video berkualitas tinggi';
+                        thumbnailBg = 'linear-gradient(45deg, var(--youtube), #CC0000)';
+                        break;
+                    case 'TikTok':
+                        title = 'Video TikTok';
+                        details = 'Video pendek trending';
+                        thumbnailBg = 'linear-gradient(45deg, var(--tiktok), #333333)';
+                        break;
+                    case 'Instagram':
+                        if (url.includes('/p/') || url.includes('/reel/')) {
+                            title = url.includes('/reel/') ? 'Reel Instagram' : 'Post Instagram';
+                            details = url.includes('/reel/') ? 'Video pendek Instagram' : 'Foto/Video Instagram';
+                        } else if (url.includes('/stories/')) {
+                            title = 'Story Instagram';
+                            details = 'Story 24 jam';
+                        }
+                        thumbnailBg = 'linear-gradient(45deg, var(--instagram), #C13584)';
+                        break;
+                    case 'Facebook':
+                        title = 'Konten Facebook';
+                        details = 'Video/Foto Facebook';
+                        thumbnailBg = 'linear-gradient(45deg, var(--facebook), #0A7CFF)';
+                        break;
                 }
-                return null;
-            }
-            
-            getVideoTitle(url) {
-                if (url.includes('youtube.com') || url.includes('youtu.be')) {
-                    return 'Video YouTube';
-                } else if (url.includes('tiktok.com')) {
-                    return 'Video TikTok';
-                } else if (url.includes('instagram.com')) {
-                    return 'Video Instagram';
-                } else if (url.includes('facebook.com')) {
-                    return 'Video Facebook';
-                }
-                return 'Video';
-            }
-            
-            generateDownloadOptions() {
-                const options = [
-                    { type: 'Video', quality: '1080p', format: 'MP4', size: '45.2 MB' },
-                    { type: 'Video', quality: '720p', format: 'MP4', size: '28.7 MB' },
-                    { type: 'Video', quality: '480p', format: 'MP4', size: '15.3 MB' },
-                    { type: 'Video', quality: '360p', format: 'MP4', size: '9.8 MB' },
-                    { type: 'Video', quality: '240p', format: 'MP4', size: '5.2 MB' },
-                    { type: 'Video', quality: '144p', format: 'MP4', size: '3.1 MB' },
-                    { type: 'Audio', quality: '320kbps', format: 'MP3', size: '8.5 MB' },
-                    { type: 'Audio', quality: '256kbps', format: 'MP3', size: '6.8 MB' },
-                    { type: 'Audio', quality: '192kbps', format: 'MP3', size: '5.1 MB' },
-                    { type: 'Audio', quality: '128kbps', format: 'MP3', size: '3.4 MB' }
-                ];
                 
+                this.contentTitle.textContent = title;
+                this.contentDetails.textContent = details;
+                this.contentThumbnail.style.background = thumbnailBg;
+            }
+            
+            generateDownloadOptions(url, platform) {
                 this.downloadOptions.innerHTML = '';
+                
+                const options = this.getPlatformOptions(url, platform);
                 
                 options.forEach(option => {
                     const optionElement = this.createOptionElement(option);
                     this.downloadOptions.appendChild(optionElement);
                 });
+            }
+            
+            getPlatformOptions(url, platform) {
+                const baseOptions = [];
+                
+                switch(platform.name) {
+                    case 'YouTube':
+                        baseOptions.push(
+                            { type: 'Video', quality: '1080p', format: 'MP4', size: '45.2 MB', service: 'yout' },
+                            { type: 'Video', quality: '720p', format: 'MP4', size: '28.7 MB', service: 'yout' },
+                            { type: 'Video', quality: '480p', format: 'MP4', size: '15.3 MB', service: 'yout' },
+                            { type: 'Audio', quality: '320kbps', format: 'MP3', size: '8.5 MB', service: 'yout' },
+                            { type: 'Audio', quality: '128kbps', format: 'MP3', size: '3.4 MB', service: 'yout' }
+                        );
+                        break;
+                    case 'TikTok':
+                        baseOptions.push(
+                            { type: 'Video', quality: 'HD', format: 'MP4', size: '12.5 MB', service: 'ttdown' },
+                            { type: 'Video', quality: 'SD', format: 'MP4', size: '8.2 MB', service: 'ttdown' },
+                            { type: 'Audio', quality: 'Original', format: 'MP3', size: '2.1 MB', service: 'ttdown' }
+                        );
+                        break;
+                    case 'Instagram':
+                        if (url.includes('/reel/') || url.includes('/stories/')) {
+                            // Video content
+                            baseOptions.push(
+                                { type: 'Video', quality: 'HD', format: 'MP4', size: '15.8 MB', service: 'insta' },
+                                { type: 'Video', quality: 'SD', format: 'MP4', size: '9.3 MB', service: 'insta' },
+                                { type: 'Audio', quality: 'Original', format: 'MP3', size: '3.2 MB', service: 'insta' }
+                            );
+                        } else {
+                            // Photo content or mixed
+                            baseOptions.push(
+                                { type: 'Foto', quality: 'High', format: 'JPG', size: '4.2 MB', service: 'insta' },
+                                { type: 'Foto', quality: 'Medium', format: 'JPG', size: '2.1 MB', service: 'insta' },
+                                { type: 'Video', quality: 'HD', format: 'MP4', size: '18.5 MB', service: 'insta' }
+                            );
+                        }
+                        break;
+                    case 'Facebook':
+                        baseOptions.push(
+                            { type: 'Video', quality: 'HD', format: 'MP4', size: '22.7 MB', service: 'fbdown' },
+                            { type: 'Video', quality: 'SD', format: 'MP4', size: '12.4 MB', service: 'fbdown' },
+                            { type: 'Audio', quality: 'Original', format: 'MP3', size: '5.8 MB', service: 'fbdown' },
+                            { type: 'Foto', quality: 'High', format: 'JPG', size: '3.9 MB', service: 'fbdown' }
+                        );
+                        break;
+                }
+                
+                return baseOptions;
             }
             
             createOptionElement(option) {
@@ -963,22 +1105,18 @@
             }
             
             selectOption(option, element) {
-                // Remove active class from all options
                 document.querySelectorAll('.option-card').forEach(card => {
                     card.classList.remove('active');
                 });
                 
-                // Add active class to selected option
                 element.classList.add('active');
-                
-                // Enable download button
                 this.selectedOption = option;
                 this.finalDownloadBtn.disabled = false;
                 this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
             }
             
             async startDownload() {
-                if (!this.selectedOption || !this.currentVideoId) {
+                if (!this.selectedOption || !this.currentUrl) {
                     this.showError('Silakan pilih format download');
                     return;
                 }
@@ -987,7 +1125,7 @@
                 this.finalDownloadBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
                 
                 try {
-                    await this.downloadVideo(this.currentVideoId, this.selectedOption);
+                    await this.downloadContent(this.currentUrl, this.selectedOption);
                 } catch (error) {
                     this.showError('Download gagal: ' + error.message);
                     this.finalDownloadBtn.disabled = false;
@@ -995,29 +1133,40 @@
                 }
             }
             
-            async downloadVideo(videoId, option) {
-                // Using public download services as fallback
-                const services = [
-                    `https://yt5s.com/en32?q=https://youtube.com/watch?v=${videoId}`,
-                    `https://y2mate.com/youtube/${videoId}`,
-                    `https://ssyoutube.com/watch?v=${videoId}`
-                ];
+            async downloadContent(url, option) {
+                const downloadUrl = this.generateDownloadUrl(url, option);
                 
-                // Open the first service in new tab
-                const downloadWindow = window.open(services[0], '_blank');
-                
-                // Show success message after a delay
-                setTimeout(() => {
-                    if (downloadWindow && !downloadWindow.closed) {
-                        alert(`Download ${option.type} ${option.quality} berhasil dimulai! Silakan ikuti instruksi di tab baru.`);
-                    } else {
-                        alert(`Membuka layanan download... Silakan ikuti instruksi di tab baru.`);
-                    }
+                if (downloadUrl) {
+                    // Open download service in new tab
+                    const downloadWindow = window.open(downloadUrl, '_blank');
                     
-                    // Reset button
-                    this.finalDownloadBtn.disabled = false;
-                    this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
-                }, 2000);
+                    setTimeout(() => {
+                        if (downloadWindow && !downloadWindow.closed) {
+                            this.showSuccess(`Download ${option.type} ${option.quality} berhasil dimulai! Silakan ikuti instruksi di tab baru.`);
+                        } else {
+                            this.showSuccess(`Membuka layanan download... Silakan ikuti instruksi di tab baru.`);
+                        }
+                        
+                        // Reset button after 3 seconds
+                        setTimeout(() => {
+                            this.finalDownloadBtn.disabled = false;
+                            this.finalDownloadBtn.innerHTML = `<i class="fas fa-download"></i> Download ${option.type} ${option.quality}`;
+                        }, 3000);
+                    }, 2000);
+                } else {
+                    throw new Error('Service download tidak tersedia');
+                }
+            }
+            
+            generateDownloadUrl(url, option) {
+                const services = {
+                    'yout': `https://yt1s.com/en32?q=${encodeURIComponent(url)}`,
+                    'ttdown': `https://tikdown.org/get?url=${encodeURIComponent(url)}`,
+                    'insta': `https://downloadgram.org/process?url=${encodeURIComponent(url)}`,
+                    'fbdown': `https://getfvid.com/downloader?url=${encodeURIComponent(url)}`
+                };
+                
+                return services[option.service] || null;
             }
             
             showLoading() {
@@ -1035,10 +1184,21 @@
             showError(message) {
                 this.errorText.textContent = message;
                 this.errorMessage.style.display = 'block';
+                this.hideSuccess();
             }
             
             hideError() {
                 this.errorMessage.style.display = 'none';
+            }
+            
+            showSuccess(message) {
+                this.successText.textContent = message;
+                this.successMessage.style.display = 'block';
+                this.hideError();
+            }
+            
+            hideSuccess() {
+                this.successMessage.style.display = 'none';
             }
             
             showResults() {
@@ -1053,8 +1213,8 @@
         
         // Initialize the downloader when page loads
         document.addEventListener('DOMContentLoaded', () => {
-            new VideoDownloader();
+            new MultiPlatformDownloader();
         });
     </script>
 </body>
-</html>
+    </html>
